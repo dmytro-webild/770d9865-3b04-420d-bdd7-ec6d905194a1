@@ -1,6 +1,12 @@
 {
-  "buildCommand": "vite build",
   "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "buildCommand": "vite build",
   "headers": [
     {
       "source": "/(.*)",
@@ -32,10 +38,5 @@
       ]
     }
   ],
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
-  ]
+  "installCommand": "pnpm install --no-frozen-lockfile"
 }
