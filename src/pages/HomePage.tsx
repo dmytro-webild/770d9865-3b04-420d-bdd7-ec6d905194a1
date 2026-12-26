@@ -193,8 +193,8 @@ export default function HomePage() {
           submitText="Book Visit Now"
           whatsappUrl="https://wa.me/918401111277"
           whatsappText="WhatsApp Consultation"
-          imageSrc="photo://luxury interior design studio material display center marble wood samples"
-          imageAlt="Casa Interior Studio material samples and display center showroom"
+          imageSrc="https://img.b2bpic.net/free-photo/bed-with-nightstand-pendant-lamp-showroom-styled-bedroom_169016-71049.jpg?_wi=1"
+          imageAlt="luxury interior design studio material display center marble wood samples"
           details={[
             {
               label: "Display Center",
