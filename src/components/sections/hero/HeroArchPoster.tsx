@@ -1,5 +1,6 @@
 import { useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type Transition } from "motion/react";
+import { Lock, MapPin } from "lucide-react";
 import { MotionMedia } from "@/components/kit/Media";
 
 type HeroArchPosterProps = {
@@ -240,10 +241,10 @@ const HeroArchPoster = ({
               style={reduce ? undefined : { y: imageY }}
               className="absolute inset-x-0 top-0 h-[110%] w-full origin-[50%_75%] object-cover object-center"
             />
-            <div className="absolute inset-x-0 top-0 h-[110%] bg-black/25" />
-            <div className="absolute inset-x-0 top-0 h-[60%] bg-gradient-to-b from-black/25 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 h-[35%] bg-gradient-to-t from-black/25 to-transparent" />
-            <div className="absolute inset-x-0 top-full h-[10%] bg-black/25" />
+            <div className="absolute inset-x-0 top-0 h-[110%] bg-black/32" />
+            <div className="absolute inset-x-0 top-0 h-[60%] bg-gradient-to-b from-black/40 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-[40%] bg-gradient-to-t from-black/50 to-transparent" />
+            <div className="absolute inset-x-0 top-full h-[10%] bg-black/35" />
           </motion.div>
 
           <motion.div
@@ -337,10 +338,10 @@ const HeroArchPoster = ({
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, ease: EASE_OUT, delay: restDelay + 0.1 }}
               style={{ x: sx, y: sy }}
-              className="group absolute bottom-[clamp(1.5rem,5vh,3rem)] left-1/2 -ml-[3.5rem] flex size-[7rem] items-center justify-center rounded-full"
+              className="group absolute bottom-[clamp(1.5rem,5vh,3rem)] left-1/2 -ml-[3.5rem] flex size-[7rem] items-center justify-center rounded-full bg-black/15 backdrop-blur-[2px]"
             >
               <svg viewBox="0 0 112 112" fill="none" className="absolute inset-0 size-full -rotate-90">
-                <circle cx="56" cy="56" r="55" stroke="currentColor" strokeOpacity={0.35} strokeWidth={1} />
+                <circle cx="56" cy="56" r="55" stroke="currentColor" strokeOpacity={0.45} strokeWidth={1} />
                 <circle
                   cx="56"
                   cy="56"
@@ -356,6 +357,22 @@ const HeroArchPoster = ({
               <p className="relative max-w-[5rem] text-center text-[length:var(--text-label)] uppercase leading-[1.3] tracking-[var(--label-tracking)]">{cta.text}</p>
             </motion.a>
           )}
+
+          <motion.div
+            initial={reduce ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.9, ease: EASE_OUT, delay: restDelay + 0.25 }}
+            className="pointer-events-none absolute inset-x-[var(--gutter)] bottom-[clamp(1.75rem,5vh,3.25rem)] hidden items-center justify-between lg:flex"
+          >
+            <div className="flex items-center gap-2 text-[length:var(--text-label)] uppercase tracking-[0.18em] text-white/80">
+              <MapPin className="size-3.5 shrink-0" strokeWidth={1.5} />
+              <p>SG Highway · Open Sundays 10–4</p>
+            </div>
+            <div className="flex items-center gap-2 text-[length:var(--text-label)] uppercase tracking-[0.18em] text-white/80">
+              <Lock className="size-3.5 shrink-0" strokeWidth={1.5} />
+              <p>SSL-Protected · Confidential Briefs</p>
+            </div>
+          </motion.div>
         </motion.div>
       </div>
     </section>

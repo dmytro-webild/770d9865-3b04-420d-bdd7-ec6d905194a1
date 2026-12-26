@@ -1,6 +1,7 @@
 import HeroArchPoster from "@/components/sections/hero/HeroArchPoster";
 import ServicesNightList from "@/components/sections/features/ServicesNightList";
 import GalleryWindowMerge from "@/components/sections/gallery/GalleryWindowMerge";
+import SecurityTrustSection from "@/components/sections/trust/SecurityTrustSection";
 import TestimonialPhotoQuote from "@/components/sections/testimonial/TestimonialPhotoQuote";
 import FaqPlusAccordion from "@/components/sections/faq/FaqPlusAccordion";
 import ContactPlumForm from "@/components/sections/contact/ContactPlumForm";
@@ -18,7 +19,9 @@ export default function HomePage() {
             "Turnkey Design",
             "SG Highway",
             "4.5 Rating",
-            "Display Center"
+            "Open Sundays",
+            "Display Center",
+            "Private Consultations"
           ]}
           imageSrc="https://img.b2bpic.net/free-photo/bed-with-nightstand-pendant-lamp-showroom-styled-bedroom_169016-71049.jpg?_wi=1"
           imageAlt="showroom styled bedroom interior"
@@ -114,6 +117,10 @@ export default function HomePage() {
         />
       </div>
 
+      <div id="trust-security" data-webild-section="SecurityTrustSection" data-webild-section-id="SecurityTrustSection-1" data-section="trust-security">
+        <SecurityTrustSection />
+      </div>
+
       <div id="testimonial" data-webild-section="TestimonialPhotoQuote" data-webild-section-id="TestimonialPhotoQuote-1" data-section="testimonial" data-scene>
         <TestimonialPhotoQuote
           items={[
@@ -154,6 +161,14 @@ export default function HomePage() {
             {
               title: "How do turnkey design services work?",
               description: "We manage the entire project lifecycle, from initial concept swatches and material selection at our SG Highway studio to full onsite execution."
+            },
+            {
+              title: "How are my floor plans and contact details protected?",
+              description: "All enquiries use SSL-encrypted submission with built-in spam protection. Your contact information, residence address, and floor plans remain strictly confidential and are never shared with third-party brokers or published without your written permission."
+            },
+            {
+              title: "Do I receive written scope and material approvals before work starts?",
+              description: "Yes. Every turnkey engagement is backed by a clear written scope of work, itemized material selections reviewed in person at our Display Center, and stage-wise sign-offs before each phase begins."
             }
           ]}
           cta={{
@@ -167,21 +182,47 @@ export default function HomePage() {
         <ContactPlumForm
           title="Book Studio Visit"
           script="visit"
+          highlightBadge="Open Sundays · Private Walkthroughs"
           options={[
             "Display Center Visit",
             "Turnkey Residential",
-            "Commercial Interior"
+            "Commercial Interior",
+            "Modular Kitchen",
+            "Online Estimate"
           ]}
           submitText="Book Visit Now"
+          whatsappUrl="https://wa.me/918401111277"
+          whatsappText="WhatsApp Consultation"
+          imageSrc="https://img.b2bpic.net/free-photo/bed-with-nightstand-pendant-lamp-showroom-styled-bedroom_169016-71049.jpg?_wi=1"
+          imageAlt="luxury interior design studio material display center marble wood samples"
+          details={[
+            {
+              label: "Display Center",
+              value: "A 422, Money Plant High Street, S G Highway, Jagatpur Rd, Gota, Ahmedabad, Gujarat 382470"
+            },
+            {
+              label: "Opening Hours",
+              value: "Mon–Sat: 10:00 AM – 7:00 PM · Sun: 10:00 AM – 4:00 PM"
+            },
+            {
+              label: "Phone & WhatsApp",
+              value: "+91 84011 11277"
+            },
+            {
+              label: "Email & Instagram",
+              value: "info@casainteriorstudio.com · @casa_interior_studio"
+            }
+          ]}
           labels={{
             name: "Full Name",
             email: "Email Address",
+            phone: "Phone / WhatsApp",
             enquiry: "Project Type",
             message: "Describe Your Space",
             sending: "Sending...",
             sent: "Request Sent",
             error: "Error sending message",
-            thanks: "Thank you! We will reach out shortly."
+            thanks: "Thank you! Your confidential enquiry has been received and we will reach out shortly."
           }}
         />
       </div>

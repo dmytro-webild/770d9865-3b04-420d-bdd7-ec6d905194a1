@@ -26,9 +26,9 @@ const EASE: [number, number, number, number] = [0.25, 1, 0.5, 1];
 const EASE_IN_OUT: [number, number, number, number] = [0.75, 0, 0.25, 1];
 
 const Ring = ({ text, href }: { text: string; href: string }) => (
-  <a href={href} className="group relative flex size-[6rem] shrink-0 items-center justify-center rounded-full lg:size-[7rem]">
+  <a href={href} className="group relative flex size-[6rem] shrink-0 items-center justify-center rounded-full bg-black/15 backdrop-blur-[2px] lg:size-[7rem]">
     <svg aria-hidden="true" viewBox="0 0 112 112" fill="none" className="absolute inset-0 size-full -rotate-90">
-      <circle cx="56" cy="56" r="55" stroke="currentColor" strokeOpacity={0.35} strokeWidth={1} />
+      <circle cx="56" cy="56" r="55" stroke="currentColor" strokeOpacity={0.4} strokeWidth={1} />
       <circle
         cx="56"
         cy="56"
@@ -121,11 +121,11 @@ const ServicesNightList = ({
             className="absolute inset-0 size-full object-cover object-center"
           />
         ))}
-        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(0_0_0/0.35),rgb(0_0_0/0.1)_45%,rgb(0_0_0/0.55))]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(0_0_0/0.45),rgb(0_0_0/0.2)_45%,rgb(0_0_0/0.68))]" />
 
         <ul className="absolute left-[var(--gutter)] top-[clamp(6.5rem,16svh,9rem)] flex flex-col gap-[clamp(0.5rem,1vw,0.875rem)] lg:left-auto lg:right-[14vw]">
           {items.map((item, i) => (
-            <li key={i} className="overflow-hidden">
+            <li key={item.title} className="overflow-hidden">
               <motion.h3
                 initial={reduce ? false : { y: "105%" }}
                 animate={{ y: seen ? "0%" : "105%" }}
@@ -135,9 +135,12 @@ const ServicesNightList = ({
                   type="button"
                   aria-pressed={i === active}
                   onClick={() => select(i)}
-                  className={`relative block cursor-pointer whitespace-nowrap pb-[0.6rem] text-left text-[length:clamp(1.75rem,1rem+1.6vw,2.5rem)] uppercase leading-[1] transition-opacity duration-[var(--dur-base)] ease-[var(--ease-out)] hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none ${i === active ? "opacity-100" : "opacity-40"}`}
+                  className={`relative flex cursor-pointer items-baseline gap-4 whitespace-nowrap pb-[0.6rem] text-left text-[length:clamp(1.75rem,1rem+1.6vw,2.5rem)] uppercase leading-[1] transition-opacity duration-[var(--dur-base)] ease-[var(--ease-out)] hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none ${i === active ? "opacity-100" : "opacity-45"}`}
                 >
-                  {item.title}
+                  <span className="font-sans text-[length:var(--text-label)] tabular-nums tracking-[0.16em] opacity-70">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span>{item.title}</span>
                   {i === active && (
                     <span aria-hidden="true" className="absolute inset-x-0 bottom-0 block h-px bg-white/25">
                       <span
