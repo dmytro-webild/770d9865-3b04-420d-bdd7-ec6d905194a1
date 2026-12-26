@@ -1,6 +1,8 @@
 import { motion, useReducedMotion } from "motion/react";
+import { Lock, ShieldCheck, EyeOff } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { useLegalModal } from "@/components/legal/legalModalContext";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -28,6 +30,8 @@ const defaultColumns: FooterColumn[] = [
 
 const EASE_OUT: [number, number, number, number] = [0.25, 1, 0.5, 1];
 
+const isExternalHref = (href: string) => /^https?:\/\//i.test(href);
+
 const FooterPlumPhone = ({
   phone = "+34 938 11 42 00",
   email = "stay@villasolenne.es",
@@ -41,6 +45,7 @@ const FooterPlumPhone = ({
   className,
 }: FooterPlumPhoneProps) => {
   const reduce = useReducedMotion();
+  const { openLegal } = useLegalModal();
   const toTop = () => window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
 
   return (
@@ -76,27 +81,53 @@ const FooterPlumPhone = ({
         )}
         {address.length > 0 && (
           <div className="mt-6 flex flex-col gap-1">
-            {address.map((line, index) => (
-              <p key={index} className="text-[length:var(--text-small)] leading-[1.5] opacity-80">
+            {address.map((line) => (
+              <p key={line} className="text-[length:var(--text-small)] leading-[1.5] opacity-80">
                 {line}
               </p>
             ))}
           </div>
         )}
+
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 border border-deep-foreground/15 bg-deep-foreground/[0.03] px-6 py-3">
+          <span className="inline-flex items-center gap-2 text-[length:var(--text-label)] uppercase tracking-[0.16em] text-deep-foreground/80">
+            <Lock className="size-3.5 text-secondary" strokeWidth={1.5} />
+            HTTPS / SSL Encrypted
+          </span>
+          <span aria-hidden="true" className="hidden h-3 w-px bg-deep-foreground/20 sm:block" />
+          <span className="inline-flex items-center gap-2 text-[length:var(--text-label)] uppercase tracking-[0.16em] text-deep-foreground/80">
+            <EyeOff className="size-3.5 text-secondary" strokeWidth={1.5} />
+            Confidential Floor Plans
+          </span>
+          <span aria-hidden="true" className="hidden h-3 w-px bg-deep-foreground/20 sm:block" />
+          <span className="inline-flex items-center gap-2 text-[length:var(--text-label)] uppercase tracking-[0.16em] text-deep-foreground/80">
+            <ShieldCheck className="size-3.5 text-secondary" strokeWidth={1.5} />
+            Zero Data Resale
+          </span>
+        </div>
       </div>
 
-      <div className="mx-auto mt-[var(--section-space)] w-[var(--container)] border-t border-deep-foreground/20 pt-[clamp(1.5rem,3vw,2.5rem)]">
+      <div className="mx-auto mt-[clamp(3.5rem,6vw,5rem)] w-[var(--container)] border-t border-deep-foreground/20 pt-[clamp(1.5rem,3vw,2.5rem)]">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
           {columns.length > 0 && (
             <div className="grid grid-cols-2 gap-x-[var(--gap)] gap-y-8 lg:flex lg:gap-[clamp(2rem,5vw,5rem)]">
-              {columns.map((column, index) => (
-                <nav key={index} aria-label={column.title} className="flex min-w-0 flex-col gap-3">
+              {columns.map((column) => (
+                <nav key={column.title} aria-label={column.title} className="flex min-w-0 flex-col gap-3">
                   <p className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] opacity-60">{column.title}</p>
-                  {column.links.map((link, linkIndex) => (
-                    <a key={linkIndex} href={link.href} className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] [overflow-wrap:anywhere]">
-                      {link.text}
-                    </a>
-                  ))}
+                  {column.links.map((link) => {
+                    const external = isExternalHref(link.href);
+                    return (
+                      <a
+                        key={`${column.title}-${link.text}`}
+                        href={link.href}
+                        target={external ? "_blank" : undefined}
+                        rel={external ? "noopener noreferrer" : undefined}
+                        className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] transition-opacity duration-200 hover:opacity-70 [overflow-wrap:anywhere]"
+                      >
+                        {link.text}
+                      </a>
+                    );
+                  })}
                 </nav>
               ))}
             </div>
@@ -105,7 +136,18 @@ const FooterPlumPhone = ({
             <button type="button" onClick={toTop} className="btn-link">
               {toTopText}
             </button>
-            {legal && <p className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] opacity-60">{legal}</p>}
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[length:var(--text-label)] uppercase tracking-[0.14em] opacity-75">
+              <button type="button" onClick={() => openLegal("privacy")} className="cursor-pointer transition-opacity duration-200 hover:opacity-100">
+                Privacy Policy
+              </button>
+              <button type="button" onClick={() => openLegal("security")} className="cursor-pointer transition-opacity duration-200 hover:opacity-100">
+                Security Practices
+              </button>
+              <button type="button" onClick={() => openLegal("terms")} className="cursor-pointer transition-opacity duration-200 hover:opacity-100">
+                Terms
+              </button>
+            </div>
+            {legal && <p className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] opacity-55">{legal}</p>}
           </div>
         </div>
       </div>

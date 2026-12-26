@@ -171,7 +171,7 @@ const GalleryWindowMerge = ({
                   aria-label={`${index + 1} of ${count}`}
                   className="min-w-0 shrink-0 grow-0 basis-full px-[calc(var(--gap)/2)] lg:basis-[78%]"
                 >
-                  <div className="border border-foreground/20 p-2">
+                  <div className="border border-foreground/15 bg-card/35 p-2.5 lg:p-3.5">
                     <EraArchWindow className="aspect-[4/3] w-full rounded-[var(--radius-image)] lg:aspect-[16/9]">
                       <Media
                         src={item.imageSrc}
@@ -183,14 +183,16 @@ const GalleryWindowMerge = ({
                       />
                     </EraArchWindow>
                   </div>
-                  <p
+                  <div
                     className={cn(
-                      "mt-4 text-center text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground transition-opacity duration-[var(--dur-base)] [overflow-wrap:anywhere]",
+                      "mt-4 flex items-center justify-center gap-3 text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground transition-opacity duration-[var(--dur-base)] [overflow-wrap:anywhere]",
                       index === active ? "opacity-100" : "opacity-0",
                     )}
                   >
-                    {item.title}
-                  </p>
+                    <span className="tabular-nums opacity-65">{String(index + 1).padStart(2, "0")}</span>
+                    <span aria-hidden="true" className="h-px w-6 bg-foreground/30" />
+                    <p>{item.title}</p>
+                  </div>
                 </li>
               ))}
             </ul>

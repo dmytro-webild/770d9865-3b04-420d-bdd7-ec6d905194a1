@@ -70,7 +70,21 @@ const NavbarSealCorner = ({
           )}
         </a>
 
-        <div className="pointer-events-auto absolute right-[var(--gutter)] top-[clamp(1rem,3vh,1.75rem)] flex h-[4.5rem] items-center gap-[0.75rem]">
+        <div className="pointer-events-auto absolute right-[var(--gutter)] top-[clamp(1rem,3vh,1.75rem)] flex h-[4.5rem] items-center gap-[1.25rem]">
+          {navItems.length > 0 && (
+            <ul className="hidden items-center gap-[1.5rem] lg:flex">
+              {navItems.map((item, i) => (
+                <li key={`desk-${i}-${item.href}`}>
+                  <a
+                    href={item.href}
+                    className="relative py-1 text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] transition-opacity duration-300 hover:opacity-65 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100"
+                  >
+                    {item.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
           {cta && (
             <a href={cta.href} className="flex h-[2.75rem] items-center whitespace-nowrap rounded-full border border-current px-[1.25rem] text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] transition-opacity duration-300 hover:opacity-70">
               {cta.text}

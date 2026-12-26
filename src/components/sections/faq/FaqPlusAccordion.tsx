@@ -56,7 +56,7 @@ const FaqPlusAccordion = ({
             const start = ((i + 1) / (items.length + 1)) * 0.6;
             return (
               <motion.li
-                key={i}
+                key={item.title}
                 className="relative"
                 initial={reduce ? false : "hidden"}
                 whileInView="show"
@@ -68,10 +68,16 @@ const FaqPlusAccordion = ({
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpen(isOpen ? null : i)}
-                    className="flex w-full cursor-pointer items-center justify-between gap-6 py-6 text-left uppercase [overflow-wrap:anywhere] focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+                    className="group flex w-full cursor-pointer items-center justify-between gap-6 py-6 text-left uppercase transition-opacity duration-300 [overflow-wrap:anywhere] focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-foreground"
                   >
-                    <div className="overflow-hidden pb-[0.08em]">
-                      <motion.div variants={{ hidden: { y: "105%" }, show: { y: "0%", transition: { duration: 1.2, ease: EASE, delay: Math.min(i, 6) * 0.06 } } }}>
+                    <div className="flex items-baseline gap-4 overflow-hidden pb-[0.08em] sm:gap-6">
+                      <span className="shrink-0 font-sans text-[length:var(--text-label)] tabular-nums tracking-[0.16em] text-muted-foreground">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <motion.div
+                        variants={{ hidden: { y: "105%" }, show: { y: "0%", transition: { duration: 1.2, ease: EASE, delay: Math.min(i, 6) * 0.06 } } }}
+                        className="transition-transform duration-300 group-hover:translate-x-1"
+                      >
                         {item.title}
                       </motion.div>
                     </div>
@@ -98,7 +104,7 @@ const FaqPlusAccordion = ({
                         initial={reduce ? false : { clipPath: "inset(-10% 100% -10% 0%)" }}
                         animate={{ clipPath: "inset(-10% 0% -10% 0%)" }}
                         transition={{ duration: 1.2, ease: EASE_IN_OUT, delay: 0.15 }}
-                        className="max-w-[40rem] pb-6 text-[length:var(--text-body)] leading-[1.6] text-muted-foreground"
+                        className="max-w-[42rem] pb-6 pl-9 text-[length:var(--text-body)] leading-[1.65] text-muted-foreground sm:pl-11"
                       >
                         {item.description}
                       </motion.p>

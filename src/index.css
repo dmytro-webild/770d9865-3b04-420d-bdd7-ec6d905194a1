@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Instrument+Serif&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap");
 @import "tailwindcss";
 @import "./styles/animations.css";
 @import "./styles/masks.css";
@@ -10,15 +8,15 @@
 
 /* webild:theme-ai */
 :root {
-  --primary-cta: #22224a;
-  --primary-cta-text: #f4f2f0;
-  --secondary-cta: #cdc3e8;
-  --secondary-cta-text: #1b1b3a;
-  --background-accent: #cdc3e8;
+  --primary-cta: #161630;
+  --primary-cta-text: #f5f2ed;
+  --secondary-cta: #d4cde4;
+  --secondary-cta-text: #161630;
+  --background-accent: #d4cde4;
 
-  --background: #f4f2f0;
-  --foreground: #1b1b3a;
-  --card: #ebe7e3;
+  --background: #f5f2ed;
+  --foreground: #161630;
+  --card: #ebe6de;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -26,16 +24,16 @@
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #ebe7e3;
-  --muted-foreground: #46465e;
+  --muted: #ebe6de;
+  --muted-foreground: #4a4a63;
   --accent: var(--background-accent);
-  --accent-foreground: #1b1b3a;
-  --deep: #22224a;
-  --deep-foreground: #f4f2f0;
+  --accent-foreground: #161630;
+  --deep: #161630;
+  --deep-foreground: #f5f2ed;
   --destructive: #b3261e;
   --destructive-foreground: #ffffff;
-  --border: #d0cbc6;
-  --input: #c9c8bc;
+  --border: #d2cbc2;
+  --input: #c9c2b8;
   --ring: var(--primary-cta);
 
   --font-heading: "Instrument Serif", "Bodoni 72", Didot, Georgia, serif;
@@ -120,6 +118,19 @@
   ::selection {
     background: var(--deep);
     color: var(--deep-foreground);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {
