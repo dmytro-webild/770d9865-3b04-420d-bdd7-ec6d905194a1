@@ -20,7 +20,7 @@ export default function HomePage() {
             "4.5 Rating",
             "Display Center"
           ]}
-          imageSrc="https://img.b2bpic.net/free-photo/bed-with-nightstand-pendant-lamp-showroom-styled-bedroom_169016-71049.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/bed-with-nightstand-pendant-lamp-showroom-styled-bedroom_169016-71049.jpg?_wi=1"
           imageAlt="showroom styled bedroom interior"
           cta={{
             text: "Book Visit",
@@ -35,7 +35,7 @@ export default function HomePage() {
             {
               title: "Residential Design",
               description: "Customized home design solutions crafted for modern living and comfort.",
-              imageSrc: "https://img.b2bpic.net/free-photo/bed-with-nightstand-pendant-lamp-showroom-styled-bedroom_169016-71049.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/bed-with-nightstand-pendant-lamp-showroom-styled-bedroom_169016-71049.jpg?_wi=2",
               imageAlt: "showroom styled bedroom interior"
             },
             {
